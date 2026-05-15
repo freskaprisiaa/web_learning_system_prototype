@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - BISINDO Learning Static Demo - by freska</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <main class="container">
+        <span class="badge">Student Session Mode</span>
+
+        <h1 id="studentGreeting">Halo, Student A</h1>
+
+        <p class="subtitle">
+            Kamu sedang berada dalam sesi belajar siswa. Pada mode ini, siswa dapat membaca materi pubertas,
+            melihat contoh gesture BISINDO, dan melakukan latihan gesture menggunakan webcam.
+        </p>
+
+        <section class="session-info">
+            <div class="session-item">
+                <div class="session-label">Session Label</div>
+                <div class="session-value" id="sessionLabelValue">Sesi Pubertas Kelas 7A</div>
+            </div>
+
+            <div class="session-item">
+                <div class="session-label">Class Name</div>
+                <div class="session-value" id="classNameValue">Kelas 7A</div>
+            </div>
+
+            <div class="session-item">
+                <div class="session-label">Student Name / Code</div>
+                <div class="session-value" id="studentNameValue">Student A</div>
+            </div>
+        </section>
+
+        <section class="grid-3">
+            <div class="card">
+                <h2>Mulai Belajar</h2>
+
+                <p>
+                    Gunakan jalur ini jika siswa ingin membaca materi pubertas terlebih dahulu.
+                    Setiap materi dilengkapi konteks pembelajaran, contoh gesture BISINDO, dan tombol latihan.
+                </p>
+
+                <a href="materials.html" class="btn">Buka Materi</a>
+            </div>
+
+            <div class="card">
+                <h2>Latihan Gesture</h2>
+
+                <p>
+                    Gunakan jalur ini jika siswa ingin langsung memilih konsep latihan.
+                    Siswa dapat memilih konsep, melihat urutan gesture, lalu masuk ke practice mode.
+                </p>
+
+                <a href="practice.html" class="btn">Mulai Latihan</a>
+            </div>
+
+            <div class="card">
+                <h2>Akhiri Sesi</h2>
+
+                <p>
+                    Gunakan tombol ini setelah sesi belajar siswa selesai.
+                    Sistem akan kembali ke Teacher/Admin Dashboard untuk melihat ringkasan dan analisis.
+                </p>
+
+                <a href="#" class="btn btn-danger" onclick="endStudentSession()">End Student Session</a>
+            </div>
+        </section>
+
+        <section class="note-card note-orange" style="margin-top: 30px;">
+            Student session ini tidak merepresentasikan akun siswa personal. Sesi ini digunakan untuk skenario
+            pembelajaran kelas atau praktik terbatas menggunakan perangkat yang dikontrol oleh teacher/admin atau peneliti.
+            Data attempt dari latihan dapat digunakan untuk learning interaction analysis.
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+
+    <script>
+        requireStudentSession();
+
+        document.getElementById("studentGreeting").innerText = `Halo, ${getStudentName()}`;
+        document.getElementById("sessionLabelValue").innerText = getSessionLabel();
+        document.getElementById("classNameValue").innerText = getClassName();
+        document.getElementById("studentNameValue").innerText = getStudentName();
+    </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher/Admin Login - BISINDO Learning Static Demo - by freska</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+        }
+
+        .login-page {
+            min-height: calc(100vh - 72px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 480px;
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <main class="login-page">
+        <section class="card login-card">
+            <span class="badge">Teacher/Admin Access</span>
+
+            <h1>Masuk ke Sistem</h1>
+
+            <p class="description">
+                Login ini digunakan oleh teacher/admin untuk mengelola konten,
+                memulai sesi belajar siswa, dan melihat learning interaction analysis.
+            </p>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="teacherName">Nama Teacher/Admin</label>
+                    <input
+                        type="text"
+                        id="teacherName"
+                        name="teacherName"
+                        value="Teacher/Admin User"
+                        placeholder="Contoh: Teacher/Admin User"
+                    >
+
+                    <div class="help-text">
+                        Pada static demo, nama ini disimpan di browser menggunakan localStorage.
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        value="password"
+                        placeholder="Prototype password"
+                    >
+
+                    <div class="help-text">
+                        Password tidak divalidasi pada versi static demo.
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%;">
+                    Login sebagai Teacher/Admin
+                </button>
+            </form>
+
+            <a href="index.html" class="btn btn-secondary" style="width: 100%; text-align: center; margin-top: 12px;">
+                Kembali ke Beranda
+            </a>
+
+            <section class="note-card note-orange" style="margin-top: 22px;">
+                Student tidak menggunakan akun personal pada prototype ini.
+                Student masuk melalui sesi belajar yang dimulai oleh teacher/admin.
+            </section>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const teacherName = document.getElementById("teacherName").value;
+            setTeacherLogin(teacherName);
+        });
+    </script>
+</body>
+</html>

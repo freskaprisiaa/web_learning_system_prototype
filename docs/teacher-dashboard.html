@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher/Admin Dashboard - BISINDO Learning Static Demo - by freska</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <main class="container">
+        <span class="badge">Teacher/Admin Dashboard</span>
+
+        <h1>Dashboard Pengelolaan Sistem</h1>
+
+        <p class="subtitle">
+            Halaman ini digunakan oleh teacher/admin untuk memulai sesi belajar siswa, meninjau konten,
+            membuka practice center, dan melihat learning interaction analysis.
+        </p>
+
+        <section class="summary-grid">
+            <div class="summary-card">
+                <div class="summary-label">Total Attempts</div>
+                <div class="summary-value">24</div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-label">Correct</div>
+                <div class="summary-value">16</div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-label">Incorrect</div>
+                <div class="summary-value">5</div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-label">No Prediction</div>
+                <div class="summary-value">3</div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-label">Completion Rate</div>
+                <div class="summary-value">67%</div>
+            </div>
+        </section>
+
+        <section class="grid-3">
+            <div class="card">
+                <h2>Start Student Session</h2>
+
+                <p>
+                    Mulai sesi belajar siswa untuk penggunaan di kelas. Student dapat membaca materi
+                    dan melakukan latihan gesture tanpa akun personal.
+                </p>
+
+                <a href="start-session.html" class="btn">Mulai Sesi Siswa</a>
+            </div>
+
+            <div class="card">
+                <h2>Learning Interaction Analysis</h2>
+
+                <p>
+                    Lihat ringkasan attempt latihan siswa, status prediksi, completion rate,
+                    gesture difficulty, dan progress sesi belajar.
+                </p>
+
+                <a href="learning-log.html" class="btn">Buka Analysis</a>
+            </div>
+
+            <div class="card">
+                <h2>Kelola Konten</h2>
+
+                <p>
+                    Tinjau struktur materi, konsep pubertas, gesture sequence, gambar kontekstual,
+                    dan contoh gesture BISINDO.
+                </p>
+
+                <a href="teacher-content.html" class="btn">Kelola Konten</a>
+            </div>
+
+            <div class="card">
+                <h2>Materi Pembelajaran</h2>
+
+                <p>
+                    Lihat kategori materi pubertas dan konsep pembelajaran yang akan dipelajari siswa
+                    dalam student session.
+                </p>
+
+                <a href="materials.html" class="btn btn-secondary">Lihat Materi</a>
+            </div>
+
+            <div class="card">
+                <h2>Practice Center</h2>
+
+                <p>
+                    Tinjau daftar konsep latihan yang dapat dipraktikkan siswa melalui webcam-based
+                    gesture practice.
+                </p>
+
+                <a href="practice.html" class="btn btn-secondary">Lihat Latihan</a>
+            </div>
+
+            <div class="card">
+                <h2>Static Demo Flow</h2>
+
+                <p>
+                    Demo ini mensimulasikan flow Laravel menggunakan HTML, CSS, JavaScript, dan localStorage
+                    agar dapat dipublikasikan melalui GitHub Pages.
+                </p>
+
+                <a href="index.html" class="btn btn-muted">Kembali ke Beranda</a>
+            </div>
+        </section>
+
+        <section class="note-card note-blue" style="margin-top: 30px;">
+            <h2>Catatan Implementasi</h2>
+            <p>
+                Pada implementasi Laravel asli, teacher/admin akan tersimpan di tabel users,
+                student session akan tersimpan di practice_sessions, dan attempt latihan akan tersimpan
+                di practice_attempts.
+            </p>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+
+    <script>
+        requireTeacher();
+    </script>
+</body>
+</html>

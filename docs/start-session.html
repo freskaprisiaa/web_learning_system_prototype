@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Student Session - BISINDO Learning Static Demo - freska</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <main class="container">
+        <section class="grid-2">
+            <div class="card">
+                <span class="badge">Student Practice Session</span>
+
+                <h1>Mulai Sesi Belajar Siswa</h1>
+
+                <p class="description">
+                    Teacher/admin dapat memulai sesi belajar untuk siswa tanpa membuat akun siswa personal.
+                    Sesi ini cocok untuk pembelajaran di kelas menggunakan satu perangkat dan webcam.
+                </p>
+
+                <form id="sessionForm">
+                    <div class="form-group">
+                        <label for="sessionLabel">Session Label</label>
+                        <input
+                            type="text"
+                            id="sessionLabel"
+                            value="Sesi Pubertas Kelas 7A"
+                            placeholder="Contoh: Sesi Pubertas Kelas 7A"
+                        >
+
+                        <div class="help-text">
+                            Label sesi digunakan untuk mengelompokkan log latihan siswa.
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="className">Class Name</label>
+                        <input
+                            type="text"
+                            id="className"
+                            value="Kelas 7A"
+                            placeholder="Contoh: Kelas 7A"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentName">Student Name / Code</label>
+                        <input
+                            type="text"
+                            id="studentName"
+                            value="Student A"
+                            placeholder="Contoh: Student A atau Siswa 01"
+                        >
+
+                        <div class="help-text">
+                            Bisa berupa nama, kode siswa, atau label kelompok. Tidak wajib berupa akun personal.
+                        </div>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="submit" class="btn">
+                            Start Student Session
+                        </button>
+
+                        <a href="teacher-dashboard.html" class="btn btn-secondary">
+                            Kembali ke Dashboard
+                        </a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Alur Penggunaan</h2>
+
+                <p class="description">
+                    Setelah sesi dimulai, sistem akan masuk ke mode student. Siswa dapat membaca materi,
+                    melihat contoh gesture BISINDO, dan melakukan latihan gesture menggunakan webcam.
+                </p>
+
+                <section class="note-card note-blue" style="margin-bottom: 22px;">
+                    Student session digunakan agar sistem tetap cocok untuk pembelajaran kelas dengan perangkat
+                    yang dikontrol oleh teacher/admin atau peneliti.
+                </section>
+
+                <div class="grid-2" style="grid-template-columns: 1fr;">
+                    <div class="card" style="box-shadow: none; background: #f9fafb;">
+                        <h2>1. Teacher/Admin Login</h2>
+                        <p>Guru masuk ke sistem sebagai pemilik akses utama.</p>
+                    </div>
+
+                    <div class="card" style="box-shadow: none; background: #f9fafb;">
+                        <h2>2. Start Student Session</h2>
+                        <p>Guru mengisi label sesi, kelas, dan nama/kode siswa.</p>
+                    </div>
+
+                    <div class="card" style="box-shadow: none; background: #f9fafb;">
+                        <h2>3. Student Mode</h2>
+                        <p>Siswa belajar materi dan melakukan latihan gesture.</p>
+                    </div>
+
+                    <div class="card" style="box-shadow: none; background: #f9fafb;">
+                        <h2>4. Interaction Log</h2>
+                        <p>Attempt latihan dicatat untuk kebutuhan learning interaction analysis.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+
+    <script>
+        requireTeacher();
+
+        document.getElementById("sessionForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const sessionLabel = document.getElementById("sessionLabel").value;
+            const className = document.getElementById("className").value;
+            const studentName = document.getElementById("studentName").value;
+
+            startStudentSession(sessionLabel, className, studentName);
+        });
+    </script>
+</body>
+</html>

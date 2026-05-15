@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Materi - BISINDO Learning Static Demo - by freska</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <main class="container">
+        <section style="margin-bottom: 34px;">
+            <span class="badge">Detail Materi</span>
+
+            <h1 id="materialTitle">Materi Pubertas</h1>
+
+            <p class="subtitle" id="materialDescription">
+                Deskripsi materi akan ditampilkan di sini.
+            </p>
+
+            <div class="btn-row">
+                <a href="materials.html" class="btn btn-secondary">Kembali ke Daftar Materi</a>
+                <a href="practice.html" class="btn">Buka Practice Center</a>
+            </div>
+        </section>
+
+        <section class="grid-2" id="conceptGrid"></section>
+    </main>
+
+    <script src="js/app.js"></script>
+
+    <script>
+        if (!isTeacherLoggedIn()) {
+            window.location.href = "login.html";
+        }
+
+        const materialId = getQueryParam("material_id") || 1;
+        const material = findMaterial(materialId);
+
+        document.getElementById("materialTitle").innerText = material.title;
+        document.getElementById("materialDescription").innerText = material.description;
+
+        const conceptGrid = document.getElementById("conceptGrid");
+
+        material.concepts.forEach(function (concept) {
+            const gesturePills = concept.gestures.map(function (gesture) {
+                return `<span class="gesture-pill">${formatGesture(gesture)}</span>`;
+            }).join("");
+
+            const card = document.createElement("div");
+            card.className = "material-card";
+
+            card.innerHTML = `
+                <span class="meta">Concept ID: ${concept.id}</span>
+
+                <h2>${concept.title}</h2>
+
+                <p>${concept.description}</p>
+
+                <div class="placeholder-large">
+                    Gambar Kontekstual Materi<br>
+                    ${concept.title}
+                </div>
+
+                <h2 style="font-size: 18px;">Gesture BISINDO</h2>
+
+                <div class="gesture-list">
+                    ${gesturePills}
+                </div>
+
+                <div class="placeholder-large" style="min-height: 130px;">
+                    Placeholder Contoh Gesture BISINDO<br>
+                    ${concept.gestures.map(formatGesture).join(" → ")}
+                </div>
+
+                <a href="practice.html?concept_id=${concept.id}" class="btn">
+                    Latihan Gesture
+                </a>
+            `;
+
+            conceptGrid.appendChild(card);
+        });
+    </script>
+</body>
+</html>

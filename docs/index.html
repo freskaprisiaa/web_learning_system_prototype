@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda - BISINDO Learning Static Demo - by freska</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <main class="container">
+        <section class="hero">
+            <div>
+                <span class="badge">Static Flow Demo</span>
+
+                <h1>Sistem Pembelajaran Pubertas Berbasis BISINDO</h1>
+
+                <p class="subtitle">
+                    Demo ini menunjukkan alur penggunaan sistem pembelajaran pubertas berbasis BISINDO,
+                    mulai dari login teacher/admin, memulai student session, membaca materi,
+                    latihan gesture berbasis webcam, hingga learning interaction analysis.
+                </p>
+
+                <div class="btn-row">
+                    <a href="login.html" class="btn">Masuk sebagai Teacher/Admin</a>
+                    <a href="student-dashboard.html" class="btn btn-secondary">Lihat Student Flow</a>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <span class="badge">Prototype Overview</span>
+
+                <h2>Alur Sistem</h2>
+
+                <p>
+                    Teacher/admin login ke sistem, lalu memulai sesi belajar siswa. Setelah sesi dimulai,
+                    siswa dapat membaca materi pubertas, melihat contoh gesture BISINDO, dan melakukan
+                    latihan gesture menggunakan webcam.
+                </p>
+
+                <div class="gesture-list">
+                    <span class="gesture-pill">Teacher/Admin Login</span>
+                    <span class="gesture-pill">Student Session</span>
+                    <span class="gesture-pill">Material Learning</span>
+                    <span class="gesture-pill">Gesture Practice</span>
+                    <span class="gesture-pill">Interaction Log</span>
+                </div>
+
+                <div class="placeholder-large">
+                    Controlled Local Deployment Preview<br>
+                    Laravel + MySQL + Webcam + Gesture Recognition Pipeline
+                </div>
+            </div>
+        </section>
+
+        <section class="grid-3" style="margin-top: 34px;">
+            <div class="card">
+                <h2>Teacher/Admin Access</h2>
+                <p>
+                    Teacher/admin digunakan untuk mengelola konten, memulai sesi belajar siswa,
+                    dan melihat hasil learning interaction analysis.
+                </p>
+                <a href="login.html" class="btn">Login Teacher/Admin</a>
+            </div>
+
+            <div class="card">
+                <h2>Student Session</h2>
+                <p>
+                    Student tidak wajib memiliki akun personal. Siswa masuk melalui sesi belajar
+                    yang dimulai oleh teacher/admin.
+                </p>
+                <a href="start-session.html" class="btn btn-secondary">Start Session</a>
+            </div>
+
+            <div class="card">
+                <h2>Practice & Analysis</h2>
+                <p>
+                    Sistem mencatat target gesture, predicted gesture, confidence, status,
+                    dan timestamp untuk analisis interaksi belajar.
+                </p>
+                <a href="learning-log.html" class="btn btn-secondary">Lihat Analysis</a>
+            </div>
+        </section>
+
+        <section class="note-card note-blue" style="margin-top: 30px;">
+            <h2>Catatan Demo</h2>
+            <p>
+                Ini adalah versi static clickable demo untuk menunjukkan UI/UX dan flow sistem kepada dosen.
+                Implementasi asli tetap berada pada project Laravel dan dijalankan melalui controlled local deployment.
+            </p>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

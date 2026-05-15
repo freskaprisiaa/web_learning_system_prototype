@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Pubertas - BISINDO Learning Static Demo - by freska</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <main class="container">
+        <section style="margin-bottom: 36px;">
+            <span class="badge">Materi Pembelajaran</span>
+
+            <h1>Materi Pubertas</h1>
+
+            <p class="subtitle">
+                Pilih materi untuk mempelajari konsep pubertas secara kontekstual.
+                Setiap konsep dilengkapi dengan gambar kontekstual materi, contoh gesture BISINDO,
+                dan latihan gesture berbasis webcam.
+            </p>
+        </section>
+
+        <section class="grid-3" id="materialsGrid"></section>
+    </main>
+
+    <script src="js/app.js"></script>
+
+    <script>
+        if (!isTeacherLoggedIn()) {
+            window.location.href = "login.html";
+        }
+
+        const materialsGrid = document.getElementById("materialsGrid");
+
+        materials.forEach(function (material) {
+            const card = document.createElement("div");
+            card.className = "material-card";
+
+            card.innerHTML = `
+                <span class="meta">${material.concepts.length} konsep latihan</span>
+
+                <h2>${material.title}</h2>
+
+                <p>${material.description}</p>
+
+                <a href="material-detail.html?material_id=${material.id}" class="btn">Lihat Materi</a>
+            `;
+
+            materialsGrid.appendChild(card);
+        });
+    </script>
+</body>
+</html>
